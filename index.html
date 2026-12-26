@@ -1,698 +1,284 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-    <title>网站迁移通知 · 新起点</title>
-    <!-- 引入 Google Font 提升文字质感 -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b18">
+<title>APei 官网迁移通知</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            background: radial-gradient(circle at 20% 30%, #f8f0ff 0%, #e9def5 60%, #d9e2f0 100%);
-            padding: 1.5rem;
-            position: relative;
-            overflow-x: hidden;
-        }
+:root {
+    --white: #ffffff;
+    --blue: #75a7ff;
+}
 
-        /* 装饰性光晕 —— 柔和氛围 */
-        body::before {
-            content: '';
-            position: absolute;
-            width: 70vw;
-            height: 70vw;
-            top: -20%;
-            left: -20%;
-            background: radial-gradient(circle, rgba(255, 215, 245, 0.25) 0%, rgba(210, 180, 255, 0.08) 70%, transparent 100%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-        }
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Microsoft YaHei", sans-serif;
+    background: #080b18;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
 
-        body::after {
-            content: '';
-            position: absolute;
-            width: 60vw;
-            height: 60vw;
-            bottom: -15%;
-            right: -15%;
-            background: radial-gradient(circle, rgba(180, 200, 255, 0.2) 0%, rgba(140, 170, 255, 0.05) 70%, transparent 100%);
-            border-radius: 50%;
-            pointer-events: none;
-            z-index: 0;
-        }
+/* 动态背景 */
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 20% 20%, #173b75 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, #34205f 0%, transparent 50%),
+        #080b18;
+}
 
-        /* 主卡片 —— 毛玻璃效果 + 精致阴影 */
-        .migration-card {
-            position: relative;
-            z-index: 10;
-            max-width: 760px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.50);
-            backdrop-filter: blur(16px) saturate(180%);
-            -webkit-backdrop-filter: blur(16px) saturate(180%);
-            border-radius: 56px;
-            padding: 3.5rem 2.8rem;
-            box-shadow: 
-                0 30px 60px -20px rgba(70, 40, 100, 0.3),
-                0 10px 25px -8px rgba(0, 0, 0, 0.05),
-                inset 0 1px 0 rgba(255, 255, 255, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            transition: transform 0.2s ease, box-shadow 0.3s ease;
-            text-align: center;
-        }
+.orb {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: .35;
+    animation: float 12s ease-in-out infinite alternate;
+}
 
-        .migration-card:hover {
-            transform: scale(1.01);
-            box-shadow: 0 40px 70px -18px rgba(70, 40, 100, 0.35);
-        }
+.orb.one {
+    background: #2678ff;
+    top: -180px;
+    left: -100px;
+}
 
-        /* 图标 + 标题区域 */
-        .icon-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: rgba(255, 255, 255, 0.5);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            width: 80px;
-            height: 80px;
-            border-radius: 30px;
-            margin-bottom: 1.8rem;
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 0 8px 20px -6px rgba(100, 70, 150, 0.15);
-        }
+.orb.two {
+    background: #8c45ff;
+    bottom: -200px;
+    right: -100px;
+    animation-delay: -5s;
+}
 
-        .icon-badge svg {
-            width: 44px;
-            height: 44px;
-            color: #4f3590;
-            stroke: #4f3590;
-            fill: none;
-            stroke-width: 1.8;
-        }
+@keyframes float {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(80px, 60px) scale(1.2); }
+}
 
-        h1 {
-            font-size: 2.8rem;
-            font-weight: 650;
-            letter-spacing: -0.02em;
-            background: linear-gradient(145deg, #2c1d4a, #4f3590);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 0.6rem;
-            line-height: 1.2;
-        }
+/* 主卡片 */
+.container {
+    width: min(90%, 680px);
+    padding: 65px 45px;
+    text-align: center;
+    position: relative;
+    border-radius: 32px;
+    background: rgba(255,255,255,.075);
+    border: 1px solid rgba(255,255,255,.17);
+    backdrop-filter: blur(35px);
+    -webkit-backdrop-filter: blur(35px);
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.35),
+        inset 0 1px 1px rgba(255,255,255,.15);
+    animation: appear 1s ease both;
+}
 
-        .sub-message {
-            font-size: 1.2rem;
-            font-weight: 440;
-            color: #3c2b5e;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            display: inline-block;
-            padding: 0.3rem 1.8rem;
-            border-radius: 60px;
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            margin-bottom: 2.2rem;
-            letter-spacing: 0.3px;
-        }
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
 
-        /* 新地址展示 —— 优雅突出 */
-        .new-address-wrapper {
-            background: rgba(255, 255, 255, 0.45);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            border-radius: 80px;
-            padding: 0.25rem 0.25rem 0.25rem 2rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 6px 16px -4px rgba(60, 40, 100, 0.08);
-            margin: 1.2rem 0 2.2rem 0;
-            width: auto;
-            max-width: 100%;
-            transition: all 0.2s;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 45px;
+}
 
-        .new-address-wrapper:hover {
-            background: rgba(255, 255, 255, 0.65);
-            border-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 8px 24px -6px rgba(60, 40, 100, 0.15);
-        }
+.logo span {
+    color: #85b5ff;
+}
 
-        .address-text {
-            font-size: 1.7rem;
-            font-weight: 560;
-            color: #1f1436;
-            letter-spacing: 0.2px;
-            word-break: break-all;
-            padding: 0.3rem 0;
-        }
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    color: #a9cbff;
+    background: rgba(87,148,255,.13);
+    border: 1px solid rgba(110,166,255,.25);
+    margin-bottom: 27px;
+}
 
-        .address-text span {
-            background: linear-gradient(135deg, #321f5a, #5b3d9e);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            font-weight: 620;
-        }
+.dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #69e6a2;
+    box-shadow: 0 0 12px #69e6a2;
+}
 
-        .copy-btn {
-            background: rgba(50, 30, 90, 0.08);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: none;
-            border-radius: 60px;
-            padding: 0.75rem 1.6rem;
-            font-size: 0.95rem;
-            font-weight: 500;
-            color: #2d1b50;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-            letter-spacing: 0.4px;
-            white-space: nowrap;
-        }
+h1 {
+    font-size: clamp(35px, 7vw, 52px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
 
-        .copy-btn:hover {
-            background: rgba(70, 40, 130, 0.12);
-            transform: scale(1.02);
-            box-shadow: 0 6px 14px -4px rgba(50, 30, 90, 0.12);
-        }
+h1 span {
+    background: linear-gradient(100deg, #8bbaff, #c5a5ff, #8bdcff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
 
-        .copy-btn:active {
-            transform: scale(0.96);
-        }
+.description {
+    color: rgba(255,255,255,.65);
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
 
-        .copy-btn svg {
-            width: 18px;
-            height: 18px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.2;
-        }
+/* 新官网地址 */
+.domain {
+    padding: 17px;
+    margin-bottom: 30px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.055);
+    border: 1px solid rgba(255,255,255,.1);
+}
 
-        /* 辅助描述 + 操作提示 */
-        .helper-note {
-            font-size: 1rem;
-            color: #4b3a69;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(2px);
-            -webkit-backdrop-filter: blur(2px);
-            border-radius: 40px;
-            padding: 0.4rem 1.8rem;
-            display: inline-block;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            margin-top: 0.25rem;
-        }
+.domain-label {
+    font-size: 12px;
+    color: rgba(255,255,255,.45);
+    margin-bottom: 8px;
+}
 
-        .action-hint {
-            margin-top: 2.2rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 1.2rem 1.8rem;
-        }
+.domain-name {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: .5px;
+    color: #a8ccff;
+}
 
-        .primary-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: linear-gradient(145deg, #3d2a6b, #281a4a);
-            color: white;
-            text-decoration: none;
-            font-weight: 550;
-            padding: 0.9rem 2.4rem;
-            border-radius: 60px;
-            font-size: 1.15rem;
-            letter-spacing: 0.3px;
-            box-shadow: 0 10px 24px -8px rgba(50, 30, 90, 0.25);
-            transition: all 0.2s ease;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-        }
+/* 按钮 */
+.button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 19px;
+    border-radius: 17px;
+    text-decoration: none;
+    color: #10182b;
+    font-size: 16px;
+    font-weight: 750;
+    background: linear-gradient(110deg, #a5caff, #d0b5ff);
+    box-shadow: 0 8px 35px rgba(100,145,255,.25);
+    transition: .3s ease;
+}
 
-        .primary-link:hover {
-            background: linear-gradient(145deg, #4f3590, #321f5a);
-            transform: translateY(-2px);
-            box-shadow: 0 18px 32px -10px rgba(50, 30, 90, 0.35);
-            border-color: rgba(255, 255, 255, 0.25);
-        }
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 45px rgba(110,155,255,.4);
+    filter: brightness(1.08);
+}
 
-        .primary-link:active {
-            transform: scale(0.97);
-        }
+.button:active {
+    transform: scale(.98);
+}
 
-        .primary-link svg {
-            width: 22px;
-            height: 22px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.5;
-        }
+.arrow {
+    font-size: 20px;
+    transition: .3s;
+}
 
-        .secondary-note {
-            color: #4a3770;
-            font-size: 0.95rem;
-            opacity: 0.8;
-            letter-spacing: 0.3px;
-            border-left: 1px solid rgba(60, 40, 100, 0.15);
-            padding-left: 1.2rem;
-        }
+.button:hover .arrow {
+    transform: translateX(6px);
+}
 
-        /* 其他主页区域 ———— 扩展：子网站群 */
-        .other-homes {
-            margin-top: 2rem;
-            padding-top: 1.2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.25);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem 1.5rem;
-        }
+.footer {
+    margin-top: 38px;
+    font-size: 12px;
+    color: rgba(255,255,255,.35);
+    letter-spacing: .5px;
+}
 
-        .other-homes-title {
-            font-size: 0.95rem;
-            font-weight: 450;
-            color: #3f2a66;
-            background: rgba(255, 255, 240, 0.15);
-            padding: 0.2rem 1.2rem;
-            border-radius: 40px;
-            backdrop-filter: blur(2px);
-            letter-spacing: 0.3px;
-            display: inline-block;
-        }
+@media(max-width: 500px) {
+    .container {
+        padding: 45px 25px;
+    }
 
-        .other-link {
-            color: #3d2a6b;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9rem;
-            padding: 0.3rem 0.9rem;
-            border-radius: 40px;
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
+    .logo {
+        margin-bottom: 35px;
+    }
 
-        .other-link:hover {
-            background: rgba(255, 255, 255, 0.5);
-            border-color: rgba(255, 255, 255, 0.7);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px -4px rgba(50, 30, 90, 0.08);
-        }
-
-        .other-link svg {
-            width: 16px;
-            height: 16px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.2;
-        }
-
-        .inline-badge {
-            font-size: 0.7rem;
-            background: rgba(60, 40, 100, 0.08);
-            border-radius: 40px;
-            padding: 0.1rem 0.7rem;
-            color: #4f3590;
-            margin-left: 0.2rem;
-        }
-
-        /* 子网站群 ———— 新增专用区块 */
-        .subsites-section {
-            margin-top: 1.8rem;
-            padding: 1rem 1.2rem;
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem 1.2rem;
-        }
-
-        .subsites-label {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: #3f2a66;
-            letter-spacing: 0.3px;
-            background: rgba(255, 255, 240, 0.1);
-            padding: 0.1rem 0.8rem;
-            border-radius: 40px;
-            white-space: nowrap;
-        }
-
-        .subsite-link {
-            color: #2d1b50;
-            text-decoration: none;
-            font-weight: 450;
-            font-size: 0.9rem;
-            padding: 0.2rem 0.8rem;
-            border-radius: 40px;
-            background: rgba(255, 255, 255, 0.3);
-            backdrop-filter: blur(4px);
-            -webkit-backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .subsite-link:hover {
-            background: rgba(255, 255, 255, 0.6);
-            border-color: rgba(255, 255, 255, 0.6);
-            transform: translateY(-1px);
-        }
-
-        .subsite-link svg {
-            width: 14px;
-            height: 14px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 2.2;
-        }
-
-        /* 小屏优化 */
-        @media (max-width: 560px) {
-            .migration-card {
-                padding: 2.8rem 1.5rem;
-                border-radius: 40px;
-            }
-
-            h1 {
-                font-size: 2.2rem;
-            }
-
-            .sub-message {
-                font-size: 1rem;
-                padding: 0.2rem 1.2rem;
-            }
-
-            .new-address-wrapper {
-                padding: 0.2rem 0.2rem 0.2rem 1.2rem;
-                border-radius: 60px;
-                gap: 0.3rem;
-            }
-
-            .address-text {
-                font-size: 1.3rem;
-                padding: 0.4rem 0.2rem;
-            }
-
-            .copy-btn {
-                padding: 0.55rem 1.2rem;
-                font-size: 0.85rem;
-            }
-
-            .action-hint {
-                flex-direction: column;
-                gap: 1rem;
-            }
-
-            .primary-link {
-                width: 100%;
-                justify-content: center;
-                padding: 0.8rem 1.5rem;
-            }
-
-            .secondary-note {
-                border-left: none;
-                padding-left: 0;
-                border-top: 1px solid rgba(60, 40, 100, 0.1);
-                padding-top: 0.8rem;
-            }
-
-            .icon-badge {
-                width: 70px;
-                height: 70px;
-                border-radius: 24px;
-            }
-
-            .icon-badge svg {
-                width: 38px;
-                height: 38px;
-            }
-
-            .other-homes {
-                flex-direction: column;
-                gap: 0.6rem;
-            }
-
-            .subsites-section {
-                flex-direction: column;
-                align-items: center;
-                gap: 0.5rem;
-                padding: 0.8rem 1rem;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .address-text {
-                font-size: 1.1rem;
-            }
-
-            .new-address-wrapper {
-                padding: 0.15rem 0.15rem 0.15rem 0.8rem;
-            }
-
-            .copy-btn {
-                padding: 0.45rem 0.9rem;
-                font-size: 0.8rem;
-            }
-        }
-
-        /* 点击复制反馈 (纯css配合js) */
-        .copy-feedback {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: rgba(30, 20, 50, 0.8);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 0.8rem 2rem;
-            border-radius: 60px;
-            color: #f0ecff;
-            font-weight: 450;
-            font-size: 0.95rem;
-            letter-spacing: 0.3px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 10px 30px -8px rgba(0,0,0,0.2);
-            opacity: 0;
-            transition: opacity 0.25s ease, transform 0.25s ease;
-            pointer-events: none;
-            z-index: 999;
-        }
-
-        .copy-feedback.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-    </style>
+    .description {
+        font-size: 14px;
+    }
+}
+</style>
 </head>
+
 <body>
-    <!-- 复制反馈浮层 -->
-    <div id="copyFeedback" class="copy-feedback">✅ 已复制新地址</div>
 
-    <main class="migration-card" role="main">
-        <!-- 装饰图标: 迁移/火箭 风格 -->
-        <div class="icon-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2L2 7l10 5 10-5-10-5z" />
-                <path d="M2 17l10 5 10-5" />
-                <path d="M2 12l10 5 10-5" />
-                <path d="M12 22V7" />
-            </svg>
-        </div>
+<div class="background">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+</div>
 
-        <h1>网站迁移</h1>
-        <div class="sub-message">✨ 全新起点 · 更好体验</div>
+<main class="container">
 
-        <!-- 核心提示：新地址 -->
-        <div style="margin: 0.5rem 0 0.2rem 0;">
-            <span style="font-size: 1rem; font-weight: 450; color: #3f2a66; background: rgba(255,255,240,0.2); padding: 0.2rem 1.2rem; border-radius: 40px; backdrop-filter: blur(2px);">新家在这里</span>
-        </div>
+    <div class="logo">A<span>Pei</span></div>
 
-        <div class="new-address-wrapper">
-            <span class="address-text">
-                <span>apgsm.qzz.io</span>
-            </span>
-            <button class="copy-btn" id="copyAddressBtn" aria-label="复制新地址">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                    <rect x="9" y="9" width="13" height="13" rx="2" stroke-width="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke-width="2" />
-                </svg>
-                复制
-            </button>
-        </div>
+    <div class="badge">
+        <span class="dot"></span>
+        OFFICIAL WEBSITE UPDATE
+    </div>
 
-        <div class="helper-note">
-            <span>本网站已迁移至 <strong style="font-weight: 600; color: #1f1436;">apgsm.qzz.io</strong></span>
-        </div>
+    <h1>
+        我们搬家了！<br>
+        <span>全新官网正式上线</span>
+    </h1>
 
-        <!-- 行动区 -->
-        <div class="action-hint">
-            <a href="https://apgsm.qzz.io" target="_blank" rel="noopener noreferrer" class="primary-link">
-                <svg viewBox="0 0 24 24" stroke="currentColor">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" stroke-width="2.2" />
-                    <polyline points="15 3 21 3 21 9" stroke-width="2.2" />
-                    <line x1="10" y1="14" x2="21" y2="3" stroke-width="2.2" />
-                </svg>
-                立即前往新站
-            </a>
-            <span class="secondary-note">收藏新地址 · 持续更新</span>
-        </div>
+    <p class="description">
+        APei 官网已完成迁移。<br>
+        全新的网址，全新的体验，更多精彩内容即将呈现。<br>
+        请通过下方按钮访问我们的新官网。
+    </p>
 
-        <!-- ⭐ 新增：子网站群 (606毕业纪念)-->
-        <div class="subsites-section">
-            <span class="subsites-label">📂 本站子网站</span>
-            
-            <a href="http://606.apgsm.dpdns.org" target="_blank" rel="noopener noreferrer" class="subsite-link">
-                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="2" y1="12" x2="22" y2="12" />
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                606毕业纪念
-            </a>
+    <div class="domain">
+        <div class="domain-label">NEW OFFICIAL WEBSITE</div>
+        <div class="domain-name">apgsm.qzz.io</div>
+    </div>
 
-        </div>
+    <a class="button"
+       href="https://apgsm.qzz.io"
+       target="_self">
+        <span>立即访问新官网</span>
+        <span class="arrow">→</span>
+    </a>
 
-        <!-- 其他主页 (mysxl)-->
-        <div class="other-homes">
-            <span class="other-homes-title">🔗 其他主页</span>
-            
-            <a href="https://apgsm.mysxl.cn" target="_blank" rel="noopener noreferrer" class="other-link">
-                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="2" y1="12" x2="22" y2="12" />
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                </svg>
-                mysxl
-            </a>
+    <div class="footer">
+        © 2026 APei · ALL RIGHTS RESERVED
+        <br><br>
+        Developed by APei
+    </div>
 
-            <a href="https://space.bilibili.com/3537112810916421" target="_blank" rel="noopener noreferrer" class="other-link">
-                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none">
-                    <path d="M5 7h14v10H5V7z" />
-                    <path d="M9 5l2 2 2-2" />
-                    <path d="M9 15h6" />
-                </svg>
-                B站
-            </a>
-        </div>
+</main>
 
-        <!-- 开发中提示，优雅嵌入 -->
-        <div style="margin-top: 1.2rem; font-size: 0.9rem; color: #5a4680; background: rgba(255,255,240,0.1); backdrop-filter: blur(2px); border-radius: 60px; padding: 0.25rem 1.2rem; display: inline-block; border: 1px solid rgba(255,255,255,0.1);">
-            ⚡ 新站开发中 · 如无法访问，请稍后再试
-        </div>
-
-        <!-- 底部微妙点缀 -->
-        <div style="margin-top: 2rem; font-size: 0.75rem; color: #7b68a3; opacity: 0.5; letter-spacing: 0.5px; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 1.2rem;">
-            <span>⏺ 自动重定向 · 请更新书签</span>
-        </div>
-    </main>
-
-    <script>
-        (function() {
-            const copyBtn = document.getElementById('copyAddressBtn');
-            const feedback = document.getElementById('copyFeedback');
-            const address = 'apgsm.qzz.io';   // 新地址
-
-            // 复制函数
-            function copyToClipboard(text) {
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(text).then(() => {
-                        showFeedback();
-                    }).catch(() => {
-                        fallbackCopy(text);
-                    });
-                } else {
-                    fallbackCopy(text);
-                }
-            }
-
-            // 后备复制方案
-            function fallbackCopy(text) {
-                const textarea = document.createElement('textarea');
-                textarea.value = text;
-                textarea.setAttribute('readonly', 'readonly');
-                textarea.style.position = 'fixed';
-                textarea.style.left = '-9999px';
-                textarea.style.top = '0';
-                document.body.appendChild(textarea);
-                textarea.select();
-                try {
-                    document.execCommand('copy');
-                    showFeedback();
-                } catch (err) {
-                    alert('无法复制地址，请手动复制：' + text);
-                }
-                document.body.removeChild(textarea);
-            }
-
-            // 显示反馈浮层
-            let feedbackTimer = null;
-            function showFeedback() {
-                if (feedbackTimer) {
-                    clearTimeout(feedbackTimer);
-                    feedbackTimer = null;
-                }
-                feedback.classList.add('show');
-                feedbackTimer = setTimeout(() => {
-                    feedback.classList.remove('show');
-                    feedbackTimer = null;
-                }, 2400);
-            }
-
-            // 绑定点击事件
-            copyBtn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                copyToClipboard(address);
-            });
-
-            // 键盘可访问性
-            copyBtn.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    copyToClipboard(address);
-                }
-            });
-        })();
-    </script>
 </body>
 </html>
